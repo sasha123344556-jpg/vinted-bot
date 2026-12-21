@@ -1,0 +1,27 @@
+name: vinted
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: vinted
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install vinted_scraper==5.1.0
+      - run: python bot.py
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+      - run: |
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add seen.json
+          git diff --cached --quiet || git commit -m seen
+          git push
