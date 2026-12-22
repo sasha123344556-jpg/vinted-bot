@@ -49,7 +49,7 @@ def send(item):
         f"<b>{html.escape(item.title or 'Без назви')}</b>\n"
         f"{html.escape(item.brand_title or '')} {html.escape(item.size_title or '')}\n"
         f"💰 {price:.2f} {item.currency or ''}\n"
-        f'<a href="{html.escape(item.url or VINTED_URL)}">Відкрити на Vinted</a>'
+        f'<a href="{html.escape(item.url or VINTED_URL)}">Відкрити         f"{VINTED_URL}/items/{item.id}"
     )
     base = {"chat_id": os.environ["CHAT_ID"], "parse_mode": "HTML"}
     photo = item.photos[0].url if item.photos else None
